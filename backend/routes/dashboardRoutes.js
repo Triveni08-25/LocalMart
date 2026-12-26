@@ -1,17 +1,18 @@
- 
-  const express = require("express");
-  const router = express.Router();
 
-  const Product = require("../models/Product");
-  const Order = require("../models/order");
+const express = require("express");
+const router = express.Router();
 
- +
- router.get("/summary", async (req, res) => {
+const Product = require("../models/Product");
+const Order = require("../models/order");
+
+// Dashboard Summary
+router.get("/summary", async (req, res) => {
     try {
         const totalProducts = await Product.countDocuments();
-        const totalOrders = await order.countDocuments();
 
-        const salesResult = await order.aggregate([
+        const totalOrders = await Order.countDocuments();
+
+        const salesResult = await Order.aggregate([
             {
                 $group: {
                     _id: null,
