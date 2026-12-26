@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const Product = require("../models/Product");
-const Order = require("../models/Order");
+const Order = require("../models/order");
 
 // Dashboard summary
 router.get("/summary", async (req, res) => {
