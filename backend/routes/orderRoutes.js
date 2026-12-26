@@ -83,7 +83,7 @@ router.post("/", async (req, res) => {
             totalAmount += product.price * quantity;
         }
 
-        const order = await Order.create({
+        const order = await order.create({
             customerName,
             mobileNumber,
             deliveryAddress,
@@ -116,7 +116,7 @@ router.post("/", async (req, res) => {
 // Get all orders
 router.get("/", async (req, res) => {
     try {
-        const orders = await Order.find().sort({ createdAt: -1 });
+        const orders = await order.find().sort({ createdAt: -1 });
         res.status(200).json(orders);
     } catch (error) {
         res.status(500).json({
