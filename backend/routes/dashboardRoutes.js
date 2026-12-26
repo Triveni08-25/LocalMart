@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -29,7 +30,7 @@ router.get("/summary", async (req, res) => {
             stockQuantity: { $lte: 10 }
         }).sort({ stockQuantity: 1 });
 
-        const recentOrders = await order.find()
+        const recentOrders = await Order.find()
             .sort({ createdAt: -1 })
             .limit(5);
 
