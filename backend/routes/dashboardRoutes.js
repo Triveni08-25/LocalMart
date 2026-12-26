@@ -1,12 +1,12 @@
 
-const express = require("express");
-const router = express.Router();
+ const express = require("express");
+ const router = express.Router();
 
-const Product = require("../models/Product");
-const Order = require("../models/order");
+ const Product = require("../models/Product");
+ const Order = require("../models/order");
 
-+
-router.get("/summary", async (req, res) => {
+ +
+ router.get("/summary", async (req, res) => {
     try {
         const totalProducts = await Product.countDocuments();
         const totalOrders = await order.countDocuments();
