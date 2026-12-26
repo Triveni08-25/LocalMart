@@ -5,14 +5,13 @@ const router = express.Router();
 const Product = require("../models/Product");
 const Order = require("../models/order");
 
-// Dashboard summary
+
 router.get("/summary", async (req, res) => {
     try {
         const totalProducts = await Product.countDocuments();
+        const totalOrders = await order.countDocuments();
 
-        const totalOrders = await Order.countDocuments();
-
-        const salesResult = await Order.aggregate([
+        const salesResult = await order.aggregate([
             {
                 $group: {
                     _id: null,
@@ -21,10 +20,9 @@ router.get("/summary", async (req, res) => {
             }
         ]);
 
-        const totalSales =
-            salesResult.length > 0
-                ? salesResult[0].totalSales
-                : 0;
+        const totalSales = salesResult.length > 0
+            ? salesResult[0].totalSales
+            : 0;
 
         const lowStockProducts = await Product.find({
             stockQuantity: { $lte: 10 }
