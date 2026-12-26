@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const router = express.Router();
 
 const Order = require("../models/order");
-const Product = require("../models/product");
+const Product = require("../models/Product");
 
 // Place a new order
 router.post("/", async (req, res) => {
