@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   preview: {
     host: "0.0.0.0",
-    allowedHosts: ["localmart-production-30ba043a.up.railway.app"]
+    allowedHosts: true
   }
 });
+
