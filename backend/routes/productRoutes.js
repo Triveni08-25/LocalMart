@@ -3,12 +3,13 @@ const express = require("express");
 const router = express.Router();
 
 const Product = require("../models/Product");
+const protect = require("../middleware/authMiddleware");
+const { adminOnly } = require("../middleware/authMiddleware");
 
-// API to add a new product
-router.post("/", async (req, res) => {
+// ADMIN: Add a product
+router.post("/", protect, adminOnly, async (req, res) => {
     try {
         const product = new Product(req.body);
-
         const savedProduct = await product.save();
 
         res.status(201).json({
@@ -23,11 +24,10 @@ router.post("/", async (req, res) => {
     }
 });
 
-// API to get all products
+// PUBLIC: Get all products
 router.get("/", async (req, res) => {
     try {
         const products = await Product.find();
-
         res.status(200).json(products);
 
     } catch (error) {
@@ -37,8 +37,8 @@ router.get("/", async (req, res) => {
     }
 });
 
-// API to update an existing product
-router.put("/:id", async (req, res) => {
+// ADMIN: Update a product
+router.put("/:id", protect, adminOnly, async (req, res) => {
     try {
         const updatedProduct = await Product.findByIdAndUpdate(
             req.params.id,
@@ -64,8 +64,8 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-// API to delete an existing product
-router.delete("/:id", async (req, res) => {
+// ADMIN: Delete a product
+router.delete("/:id", protect, adminOnly, async (req, res) => {
     try {
         const deletedProduct = await Product.findByIdAndDelete(
             req.params.id
@@ -88,6 +88,5 @@ router.delete("/:id", async (req, res) => {
         });
     }
 });
-
 
 module.exports = router;
